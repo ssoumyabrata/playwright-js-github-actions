@@ -25,6 +25,7 @@ export default defineConfig({
     actionTimeout: 15000,
     headless: !!process.env.CI,
     viewport: { width: 1280, height: 720 },
+    testIdAttribute: 'data-test'
   },
   projects: [
     {
