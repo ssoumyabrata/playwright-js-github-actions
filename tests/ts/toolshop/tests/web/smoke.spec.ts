@@ -1,14 +1,11 @@
-import {test, expect} from "@playwright/test";
-import {HomePage} from "../../src/pages/home.page";
-
+import {test, expect} from "../../src/fixtures/test.fixture";
 
 test('Home Page loads', async ({page}) => {
     await page.goto("/");
     await expect(page).toHaveTitle(/Toolshop/i);
 });
 
-test('Home Page lists products', async ({page}) => {
-    const home = new HomePage(page);
+test('Home Page lists products', async ({home}) => {
     await home.goto();
 
     await expect(home.productNames.first()).toBeVisible();
