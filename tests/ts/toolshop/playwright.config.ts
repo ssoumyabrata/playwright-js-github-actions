@@ -14,7 +14,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: [
     ['list'],
-    ['html', { outputFolder: path.resolve(__dirname, 'playwright-report'), open: 'never' }],
+    ['html', { outputFolder: path.resolve(__dirname, 'playwright-report'), open: 'always' }],
   ],
   timeout: 60000,
   expect: { timeout: 5000 },
