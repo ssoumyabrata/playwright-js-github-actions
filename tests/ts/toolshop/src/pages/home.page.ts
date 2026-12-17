@@ -1,4 +1,4 @@
-import { Page, Locator } from "@playwright/test";
+import { Page, Locator } from '@playwright/test';
 import { Endpoints } from '../api/endpoints';
 
 export class HomePage {
@@ -25,12 +25,14 @@ export class HomePage {
     }
 
     async search(term: string) {
-        const response = this.page.waitForResponse(r => {
+        const response = this.page.waitForResponse((r) => {
             const request = r.request();
-            return request.method() === 'QUERY'   
-                && new URL(r.url()).pathname.endsWith(Endpoints.productSearch)
-                && request.postDataJSON()?.q === term 
-                && r.ok();
+            return (
+                request.method() === 'QUERY' &&
+                new URL(r.url()).pathname.endsWith(Endpoints.productSearch) &&
+                (request.postDataJSON() as { q?: string }) === term &&
+                r.ok()
+            );
         });
         await this.searchBox.fill(term);
         await this.searchButton.click();
@@ -44,6 +46,4 @@ export class HomePage {
     async getProductNames() {
         return this.productNames.allTextContents();
     }
-
-
 }

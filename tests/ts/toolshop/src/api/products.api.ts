@@ -1,5 +1,5 @@
-import { APIRequestContext } from "@playwright/test";
-import {Endpoints} from "./endpoints";
+import { APIRequestContext } from '@playwright/test';
+import { Endpoints } from './endpoints';
 
 export interface Product {
     id: string;
@@ -8,22 +8,20 @@ export interface Product {
 }
 
 export interface ProductPage {
-    data : Product[];
+    data: Product[];
     total: number;
     current_page: number;
 }
 
 export class ProductsApi {
-
     constructor(private readonly request: APIRequestContext) {}
 
-    async getproducts(): Promise<ProductPage>{
+    async getproducts(): Promise<ProductPage> {
         const res = await this.request.get(Endpoints.products);
 
-        if(!res.ok()){
+        if (!res.ok()) {
             throw new Error(`Get /products failed: ${res.status()}`);
         }
-        return (await res.json()) as ProductPage; 
+        return (await res.json()) as ProductPage;
     }
-
 }
