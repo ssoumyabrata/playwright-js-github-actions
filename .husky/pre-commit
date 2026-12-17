@@ -1,0 +1,4 @@
+# lint and format only the staged files
+npx lint-staged
+# type-check the whole project; --noEmit = check only, create no .js files
+npx tsc --noEmit
