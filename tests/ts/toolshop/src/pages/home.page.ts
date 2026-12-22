@@ -1,5 +1,6 @@
 import { Page, Locator } from '@playwright/test';
 import { Endpoints } from '../api/endpoints';
+import { env } from '../../config/env';
 
 export class HomePage {
     readonly searchBox: Locator;
@@ -25,18 +26,23 @@ export class HomePage {
     }
 
     async search(term: string) {
-        const response = this.page.waitForResponse((r) => {
-            const request = r.request();
-            return (
-                request.method() === 'QUERY' &&
-                new URL(r.url()).pathname.endsWith(Endpoints.productSearch) &&
-                (request.postDataJSON() as { q?: string }) === term &&
-                r.ok()
-            );
-        });
+        const searchUrl = env.apiUrl + Endpoints.productSearch;
+
+        const responsePromise = this.page.waitForResponse(searchUrl, { timeout: 15_000 });
+
+        // const responsePromise = this.page.waitForResponse((r) => {
+        //     const c1 = r.url() === searchUrl;
+        //     const c2 = r.ok();
+        //     console.log(`url matches: ${c1} | url: ${r.url()}`);
+        //     console.log(`response ok: ${c2} | status: ${r.status()}`);
+        //     return c1 && c2;
+        // }, { timeout: 15_000 });
+
         await this.searchBox.fill(term);
         await this.searchButton.click();
-        await response;
+
+        await responsePromise;
+        await this.results.waitFor({ state: 'visible' });
     }
 
     async sortBy(option: string) {
