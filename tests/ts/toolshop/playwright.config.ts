@@ -30,7 +30,11 @@ export default defineConfig({
         {
             name: 'web',
             testDir: path.resolve(__dirname, 'tests/web'),
-            use: { ...devices['Desktop Chrome'], baseURL: env.baseUrl },
+            use: {
+                ...devices['Desktop Chrome'],
+                viewport: { width: 1920, height: 1080 },
+                baseURL: env.baseUrl,
+            },
         },
         {
             name: 'api',
