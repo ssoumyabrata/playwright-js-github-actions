@@ -12,4 +12,5 @@ function required(name: string): string {
 export const env = {
     baseUrl: required('BASE_URL'),
     apiUrl: required('API_URL'),
+    testPassword: required('TEST_PASSWORD'),
 };

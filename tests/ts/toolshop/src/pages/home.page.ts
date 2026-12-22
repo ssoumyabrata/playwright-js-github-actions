@@ -1,4 +1,4 @@
-import { Page, Locator } from '@playwright/test';
+import { Page, Locator, expect } from '@playwright/test';
 import { Endpoints } from '../api/endpoints';
 import { env } from '../../config/env';
 
@@ -10,6 +10,7 @@ export class HomePage {
     readonly searchCaption: Locator;
     readonly results: Locator;
     readonly resultProductNames: Locator;
+    readonly logInUser: Locator;
 
     constructor(private readonly page: Page) {
         this.searchBox = page.getByTestId('search-query');
@@ -19,6 +20,7 @@ export class HomePage {
         this.searchCaption = page.getByTestId('search-caption');
         this.results = page.getByTestId('search_completed');
         this.resultProductNames = this.results.getByTestId('product-name');
+        this.logInUser = page.getByTestId('nav-menu');
     }
 
     async goto() {
@@ -51,5 +53,9 @@ export class HomePage {
 
     async getProductNames() {
         return this.productNames.allTextContents();
+    }
+
+    async verifyUserLoggedIn() {
+        await expect(this.logInUser).toContainText('automation user');
     }
 }

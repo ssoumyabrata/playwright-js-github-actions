@@ -1,39 +1,22 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../src/fixtures/test.fixture';
+import { loadCreatedUsers, saveCreatedUser } from '../../src/data/created-users.store';
+import { env } from '../../../toolshop/config/env';
 
-const password = process.env.TEST_PASSWORD ?? 'T00lShop@*&^';
-const existingEmail = process.env.TEST_EMAIL ?? 'automation1user@gmail.com';
+const password = env.testPassword;
 
-test('register a new user', async ({ page }) => {
+test('register a new user', async ({ registerPage, page, loginPage, home }) => {
     // Unique email per run so the registration doesn't collide with an existing user
     const email = `automation${Date.now()}@example.com`;
 
-    await page.goto('/');
-    await page.locator('[data-test="nav-sign-in"]').click();
-    await page.locator('[data-test="register-link"]').click();
+    await registerPage.goto();
+    await registerPage.register(email, password);
+    await expect(registerPage.errors).toHaveCount(0);
+    await expect(page).toHaveURL(/auth\/login/);
 
-    await page.locator('[data-test="first-name"]').fill('automation');
-    await page.locator('[data-test="last-name"]').fill('user');
-    await page.locator('[data-test="dob"]').fill('1990-12-25');
-    await page.locator('[data-test="country"]').selectOption('IN');
-    await page.locator('[data-test="postal_code"]').fill('700118');
-    await page.locator('[data-test="house_number"]').fill('32/3/1');
-    await page.locator('[data-test="phone"]').fill('9876543210');
-    await page.locator('[data-test="email"]').fill(email);
-    await page.locator('[data-test="password"]').fill(password);
+    saveCreatedUser({ email, password, createdAt: new Date().toISOString() });
 
-    await page.locator('[data-test="register-submit"]').click();
+    const saved = loadCreatedUsers().at(-1); // last item, or undefined if empty
 
-    // Adjust to the app's real success behaviour (message, redirect, etc.)
-    await expect(page).not.toHaveURL(/register/);
-});
-
-test('log in with an existing user', async ({ page }) => {
-    await page.goto('/auth/login');
-
-    await page.locator('[data-test="email"]').fill(existingEmail);
-    await page.locator('[data-test="password"]').fill(password);
-    await page.locator('[data-test="login-submit"]').click();
-
-    await expect(page.locator('[data-test="nav-menu"]')).toContainText('automation user');
-    await expect(page.locator('[data-test="page-title"]')).toBeVisible();
+    await loginPage.login(saved.email, saved.password);
+    await home.verifyUserLoggedIn();
 });
