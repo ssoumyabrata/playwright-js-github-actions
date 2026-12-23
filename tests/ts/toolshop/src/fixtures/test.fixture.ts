@@ -5,16 +5,16 @@ import { RegisterPage } from '../pages/register.page';
 import { LoginPage } from '../pages/login.page';
 
 type ToolshopFixtures = {
-    home: HomePage;
+    homePage: HomePage;
     productsApi: ProductsApi;
     registerPage: RegisterPage;
     loginPage: LoginPage;
 };
 
 export const test = base.extend<ToolshopFixtures>({
-    home: async ({ page }, use) => {
-        const home = new HomePage(page);
-        await use(home);
+    homePage: async ({ page }, use) => {
+        const homePage = new HomePage(page);
+        await use(homePage);
     },
 
     registerPage: async ({ page }, use) => {

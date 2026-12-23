@@ -5,10 +5,10 @@ test('Home Page loads', async ({ page }) => {
     await expect(page).toHaveTitle(/Toolshop/i);
 });
 
-test('Home Page lists products', async ({ home }) => {
-    await home.goto();
+test('Home Page lists products', async ({ homePage }) => {
+    await homePage.goto();
 
-    await expect(home.productNames.first()).toBeVisible();
-    const names = await home.getProductNames();
+    await expect(homePage.productNames.first()).toBeVisible();
+    const names = await homePage.getProductNames();
     expect(names.length).toBeGreaterThan(0);
 });

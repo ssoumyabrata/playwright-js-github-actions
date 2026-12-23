@@ -1,4 +1,5 @@
 import { Page, Locator, expect } from '@playwright/test';
+import { NewUser } from '../data/user.factory';
 
 export class RegisterPage {
     readonly email: Locator;
@@ -17,16 +18,16 @@ export class RegisterPage {
         await this.page.goto('/auth/register');
     }
 
-    async register(email: string, password: string) {
-        await this.page.getByTestId('first-name').fill('automation');
-        await this.page.getByTestId('last-name').fill('user');
-        await this.page.getByTestId('dob').fill('1990-12-25');
+    async register(user: NewUser) {
+        await this.page.getByTestId('first-name').fill(user.firstName);
+        await this.page.getByTestId('last-name').fill(user.lastName);
+        await this.page.getByTestId('dob').fill(user.dob);
         await this.page.getByTestId('country').selectOption('IN');
         await this.page.getByTestId('postal_code').fill('700118');
         await this.page.getByTestId('house_number').fill('32/3/1');
-        await this.page.getByTestId('phone').fill('9876543210');
-        await this.email.fill(email);
-        await this.password.fill(password);
+        await this.page.getByTestId('phone').fill(user.phone);
+        await this.email.fill(user.email);
+        await this.password.fill(user.password);
         await this.password.press('Tab');
 
         await this.pwdRequirementValidated();

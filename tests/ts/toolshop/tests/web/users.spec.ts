@@ -1,23 +1,28 @@
 import { test, expect } from '../../src/fixtures/test.fixture';
-import { loadCreatedUsers, saveCreatedUser } from '../../src/data/created-users.store';
-import { env } from '../../config/env';
+import { saveCreatedUser, getLatestUser } from '../../src/data/created-users.store';
+import { buildUser } from '../../src/data/user.factory';
 
-const password = env.testPassword;
-
-test('register a new user', async ({ registerPage, page, loginPage, home }) => {
+test('register a new user', async ({ registerPage, page, loginPage, homePage }) => {
     // Unique email per run so the registration doesn't collide with an existing user
-    const email = `automation${Date.now()}@example.com`;
+    const newuser = buildUser();
 
     await registerPage.goto();
-    await registerPage.register(email, password);
+    await registerPage.register(newuser);
     await expect(registerPage.errors).toHaveCount(0);
     await expect(page).toHaveURL(/auth\/login/);
 
-    saveCreatedUser({ email, password, createdAt: new Date().toISOString() });
-
-    const saved = loadCreatedUsers().at(-1); // last item, or undefined if empty
-
-    await loginPage.login(saved.email, saved.password);
+    await loginPage.login(newuser.email, newuser.password);
     await expect(loginPage.pageTitle).toBeVisible();
-    await home.verifyUserLoggedIn();
+    await homePage.verifyUserLoggedIn(`${newuser.firstName} ${newuser.lastName}`);
+
+    saveCreatedUser({ ...newuser, createdAt: new Date().toISOString() });
+});
+
+test('login to application with existing user', async ({ loginPage, homePage }) => {
+    const latestUser = getLatestUser();
+
+    await loginPage.goto();
+    await loginPage.login(latestUser.email, latestUser.password);
+    await expect(loginPage.pageTitle).toBeVisible();
+    await homePage.verifyUserLoggedIn(`${latestUser.firstName} ${latestUser.lastName}`);
 });

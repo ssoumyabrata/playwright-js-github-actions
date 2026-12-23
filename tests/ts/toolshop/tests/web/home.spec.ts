@@ -1,11 +1,11 @@
 import { test, expect } from '../../src/fixtures/test.fixture';
 
-test('User is able to search all the pliers', async ({ home }) => {
-    await home.goto();
-    await home.search('pliers');
-    await expect(home.searchCaption).toBeVisible();
-    await expect(home.results).toBeVisible();
+test('User is able to search all the pliers', async ({ homePage }) => {
+    await homePage.goto();
+    await homePage.search('pliers');
+    await expect(homePage.searchCaption).toBeVisible();
+    await expect(homePage.results).toBeVisible();
 
-    await expect(home.resultProductNames.first()).toBeVisible();
-    await expect(home.resultProductNames.filter({ hasNotText: /plier/i })).toHaveCount(0);
+    await expect(homePage.resultProductNames.first()).toBeVisible();
+    await expect(homePage.resultProductNames.filter({ hasNotText: /plier/i })).toHaveCount(0);
 });

@@ -1,9 +1,10 @@
 import * as fs from 'fs';
 import * as path from 'path';
+import { NewUser } from './user.factory';
 
 const createdUsersFile = path.resolve(__dirname, '../../test-data/created-users.json');
 
-export interface CreatedUser {
+export interface CreatedUser extends NewUser {
     email: string;
     password: string;
     createdAt: string;
@@ -20,4 +21,10 @@ export function saveCreatedUser(user: CreatedUser) {
     const users = loadCreatedUsers();
     users.push(user);
     fs.writeFileSync(createdUsersFile, JSON.stringify(users, null, 2));
+}
+
+export function getLatestUser(): CreatedUser {
+    const user = loadCreatedUsers().at(-1);
+    if (!user) throw new Error('No saved user. Run the "register a new user" test first.');
+    return user; // the caller always gets a real user
 }

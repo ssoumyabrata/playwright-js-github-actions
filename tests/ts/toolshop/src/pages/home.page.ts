@@ -55,7 +55,7 @@ export class HomePage {
         return this.productNames.allTextContents();
     }
 
-    async verifyUserLoggedIn() {
-        await expect(this.logInUser).toContainText('automation user');
+    async verifyUserLoggedIn(fullName: string) {
+        await expect(this.logInUser).toContainText(fullName);
     }
 }
