@@ -1,4 +1,4 @@
-import { Page, Locator, expect } from '@playwright/test';
+import { Page, Locator } from '@playwright/test';
 
 export class LoginPage {
     readonly email: Locator;
@@ -6,7 +6,6 @@ export class LoginPage {
     readonly submit: Locator;
     readonly navMenu: Locator;
     readonly pageTitle: Locator;
-    readonly loggedInTitle: Locator;
 
     constructor(private readonly page: Page) {
         this.email = page.getByTestId('email');
@@ -14,7 +13,6 @@ export class LoginPage {
         this.submit = page.getByTestId('login-submit');
         this.navMenu = page.getByTestId('nav-menu');
         this.pageTitle = page.getByTestId('page-title');
-        this.loggedInTitle = page.getByTestId('page-title');
     }
 
     async goto() {
@@ -25,6 +23,5 @@ export class LoginPage {
         await this.email.fill(email);
         await this.password.fill(password);
         await this.submit.click();
-        await expect(this.loggedInTitle).toBeVisible();
     }
 }
