@@ -23,8 +23,20 @@ export function saveCreatedUser(user: CreatedUser) {
     fs.writeFileSync(createdUsersFile, JSON.stringify(users, null, 2));
 }
 
+export function getUser(email?: string): CreatedUser {
+    const users = loadCreatedUsers();
+    const user = email ? users.find((u) => u.email === email) : users.at(-1);
+
+    if (!user) {
+        throw new Error(
+            email
+                ? `No saved user with email ${email}`
+                : 'No saved user. Run the "register a new user" test first.',
+        );
+    }
+    return user;
+}
+
 export function getLatestUser(): CreatedUser {
-    const user = loadCreatedUsers().at(-1);
-    if (!user) throw new Error('No saved user. Run the "register a new user" test first.');
-    return user; // the caller always gets a real user
+    return getUser();
 }

@@ -1,4 +1,4 @@
-import { Page, Locator, expect } from '@playwright/test';
+import { Page, Locator } from '@playwright/test';
 import { Endpoints } from '../api/endpoints';
 import { env } from '../../config/env';
 
@@ -53,9 +53,5 @@ export class HomePage {
 
     async getProductNames() {
         return this.productNames.allTextContents();
-    }
-
-    async verifyUserLoggedIn(fullName: string) {
-        await expect(this.logInUser).toContainText(fullName);
     }
 }

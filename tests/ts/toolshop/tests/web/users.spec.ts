@@ -13,7 +13,7 @@ test('register a new user', async ({ registerPage, page, loginPage, homePage }) 
 
     await loginPage.login(newuser.email, newuser.password);
     await expect(loginPage.pageTitle).toBeVisible();
-    await homePage.verifyUserLoggedIn(`${newuser.firstName} ${newuser.lastName}`);
+    await expect(homePage.logInUser).toContainText(`${newuser.firstName} ${newuser.lastName}`);
 
     saveCreatedUser({ ...newuser, createdAt: new Date().toISOString() });
 });
@@ -24,5 +24,7 @@ test('login to application with existing user', async ({ loginPage, homePage }) 
     await loginPage.goto();
     await loginPage.login(latestUser.email, latestUser.password);
     await expect(loginPage.pageTitle).toBeVisible();
-    await homePage.verifyUserLoggedIn(`${latestUser.firstName} ${latestUser.lastName}`);
+    await expect(homePage.logInUser).toContainText(
+        `${latestUser.firstName} ${latestUser.lastName}`,
+    );
 });
